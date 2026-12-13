@@ -1,0 +1,85 @@
+.document-import input[type="file"] { min-width: 0; cursor: pointer; padding: 8px }
+.document-import input::file-selector-button {
+  margin-right: 10px;
+  border: 0;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  color: var(--blue);
+  background: var(--tint);
+  font: inherit;
+}
+.document-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 16px 0 8px;
+}
+.document-section {
+  max-height: 24vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  padding: 14px;
+  border-radius: 9px;
+  color: var(--text);
+  background: var(--pale);
+  line-height: 1.75;
+}
+.document-import .muted { font-size: 13px }
+.source-search, .entry-tools, .revision-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.source-search { padding: 12px 18px; border-bottom: 1px solid var(--line) }
+.source-search input { flex: 1; padding: 8px 0 }
+.entry-tools { flex-shrink: 0; flex-wrap: wrap }
+.revision-note { margin: 12px 0; padding: 12px; background: #fff8e6; border-radius: 8px; line-height: 1.65; font-size: 14px }
+.revision-check { cursor: pointer; font-size: 14px; line-height: 1.5 }
+.revision-check input { width: 17px; height: 17px; flex-shrink: 0; accent-color: var(--blue) }
+.document-import summary { color: var(--blue); margin: 12px 0 }
+
+dialog:has(.revision-diff) { width: 820px }
+.revision-diff { padding: 14px 16px; border-radius: 10px; background: var(--pale) }
+.revision-diff > span { margin: 0 12px }
+.revision-list { max-height: 28vh; overflow: auto; margin: 8px 0; padding: 0 4px; font-size: 14px }
+.revision-list ul { padding: 0; margin: 4px 0 10px }
+.revision-list li { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--line) }
+.revision-list li span { flex: 1; white-space: nowrap; text-overflow: ellipsis; overflow: hidden }
+.revision-list button { flex: none }
+.publication-pair details { scroll-margin-top: 16px }
+.publication-pair summary:focus { background: var(--tint); outline: 2px solid var(--blue); border-radius: 4px }
+.publication { display:grid; gap:14px; overflow-wrap:anywhere }
+.publication p { margin:0 }
+.publication-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+.publication-pair section, .publication-expanded { border:1px solid var(--line); padding:14px; border-radius:10px; min-width:0 }
+.publication-pair summary { cursor:pointer; padding:8px 0 }
+.publication .prose { white-space:pre-wrap; margin:6px 0 12px; max-height:220px; overflow:auto }
+.publication .modal-foot { flex-wrap:wrap }
+.entry .entry-tools { flex-wrap:wrap }
+
+dialog:has(.batch-import) { width: 880px }
+.batch-layout { display: grid; grid-template-columns: 30% minmax(0, 1fr); gap: 22px; margin-top: 18px }
+.batch-list { display: flex; flex-direction: column; gap: 6px; max-height: 52vh; overflow: auto; padding: 3px }
+.batch-list button { text-align: left; padding: 10px 12px; border-radius: 8px; background: var(--pale); overflow-wrap: anywhere }
+.batch-list button[aria-pressed=true] { color: var(--blue); background: var(--tint); box-shadow: inset 3px 0 var(--blue) }
+.batch-list span { display: block; margin-top: 5px; font-size: 13px }
+.batch-import .revision-check { margin-top: 14px }
+.batch-import .modal-foot { flex-wrap: wrap }
+
+.library-views { display:flex; flex-wrap:wrap; gap:6px; padding:12px 18px; border-bottom:1px solid var(--line) }
+.library-views button { padding:7px 12px; border-radius:8px; color:var(--text); font-size:14px }
+.library-views button:hover, .library-views button[aria-pressed=true] { background:var(--tint); color:var(--blue) }
+.library-views button[aria-pressed=true] { font-weight:600; box-shadow:inset 0 0 0 1px currentColor }
+.entries .library-entry { display:grid; grid-template-columns:minmax(0,1fr); overflow-wrap:anywhere }
+.library-version + .library-version { border-top:1px dashed var(--line); padding-top:8px }
+.library-label, .library-hit { color:var(--blue); font-size:13px; font-weight:500 }
+.library-hit { background:var(--tint); border-radius:6px; padding:3px 7px }
+.library-sample { flex-basis:100%; color:var(--text); font-size:14px; line-height:1.5; white-space:pre-wrap }
+.library-version details[open] .library-sample { display:none }
+.library-version .prose { white-space:pre-wrap }
+.library-version .caption { line-height:1.6 }
+.library-archive { background:var(--pale); padding:4px 12px; border-radius:8px; font-size:14px }

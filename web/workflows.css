@@ -1,0 +1,99 @@
+.wf-wrap { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) }
+.wf-grid, .wf-config { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(315px, 1fr)) }
+.wf-card { display: grid; align-content: start; grid-template-columns: minmax(0, 1fr); gap: 14px; border: 1px solid var(--line); border-radius: 14px; background: white; padding: 20px; overflow-wrap: anywhere }
+.wf-card .field, .wf-config .field { margin: 0 0 14px }
+.wf-config .wf-card + .wf-card, .wf-card form .wf-row { margin-top: 14px }
+.wf-row, .wf-case { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; justify-content: space-between }
+.wf-wrap > .wf-row, .wf-card form .wf-row { justify-content: flex-start }
+.wf-badge { display: inline-flex; background: var(--tint); padding: 4px 9px; border-radius: 7px; font-size: 13px; color: var(--blue) }
+.wf-lookup { width: min(100%, 440px); white-space: nowrap }
+.wf-case { text-align: left }
+.wf-case > span { display: grid; gap: 4px; min-width: 0 }
+.wf-lookup .wf-row { justify-content: flex-start; align-items: end }
+.wf-lookup label { display: grid; gap: 6px; flex: 0 1 430px; min-width: 0 }
+.wf-lookup input { width: 100%; min-width: 0 }
+.wf-lookup [role=status] { background: var(--pale); padding: 12px; border-radius: 10px; line-height: 1.7 }
+.wf-case:hover { border-color: var(--blue) }
+.wf-review, .wf-version { display: grid; gap: 10px; overflow-wrap: anywhere }
+.wf-version { padding-block: 12px; border-bottom: 1px solid var(--line) }
+.wf-review .prose, .wf-version .prose { padding: 16px; white-space: pre-wrap; background: var(--pale); border-radius: 10px }
+.wf-check { display: flex; gap: 8px; align-items: flex-start; cursor: pointer }
+.wf-check input { flex-shrink: 0; width: 16px; height: 16px; accent-color: var(--blue) }
+.wf-redirect, .wf-return { padding: 12px 14px; border-radius: 10px; background: var(--pale); overflow-wrap: anywhere }
+.wf-redirect summary { font-weight: 600; color: var(--blue); cursor: pointer }
+.wf-redirect details > * + *, .wf-return > * + *, .wf-redirect p + details { margin-top: 12px }
+.wf-redirect .field, .wf-redirect select { min-width: 0; max-width: 100% }
+.wf-return .prose { white-space: pre-wrap }
+.wf-diff { min-width: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px }
+.wf-diff summary { cursor: pointer; font-weight: 600; color: var(--blue) }
+.wf-diff-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0 0 }
+.wf-diff-pair > div { padding: 8px 10px; border-radius: 8px; background: var(--pale) }
+.wf-diff-pair dt { font-size: 13px; font-weight: 600 }
+.wf-diff-pair dd { margin: 4px 0 0; white-space: pre-wrap }
+.wf-diff-changes { padding: 0; margin: 0; list-style: none }
+.wf-diff-changes li { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px }
+.wf-diff-changes h3 { font-size: 14px; margin: 0 }
+.wf-change { margin-block: 16px; overflow-wrap: anywhere; line-height: 1.6 }
+.wf-change h3, .wf-change details { margin: 12px 0 4px; font-size: 15px }
+.wf-change p { margin: 4px 0 }
+.wf-change .prose { white-space: pre-wrap }
+.wf-agreement { margin-block: 16px; overflow-wrap: anywhere; line-height: 1.65 }
+.wf-agreement h3 { margin: 0; font-size: 15px }
+.wf-agreement details { margin-top: 12px }
+.wf-agreement dd { margin: 4px 0 0; white-space: pre-wrap }
+.wf-agreement dt { font-weight: 600 }
+.wf-agreement mark { background: #ffebae; color: #432d08 }
+.wf-change summary:focus-visible, .wf-agreement summary:focus-visible, .wf-return summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px }
+.wf-log { padding: 0 0 0 20px; margin: 0; overflow-wrap: anywhere }
+.wf-log li { padding: 5px 0 }
+.wf-log li::marker { color: var(--muted) }
+.wf-count { min-width: 22px; padding: 1px 6px; border-radius: 12px; background: var(--tint); color: var(--blue); font-size: 13px }
+.wf-inputs { margin: 0; padding: 0; border: 0; min-width: 0 }
+.wf-preview { margin-block: 16px; border-top: 1px solid var(--line); padding-top: 16px }
+.wf-preview h3 { margin: 0; scroll-margin-top: 16px }
+.wf-submit-actions { flex-wrap: wrap }
+.wf-impact { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left; font-size: 14px }
+.wf-impact th:first-child { width: 6em }
+.wf-impact th, .wf-impact td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; white-space: pre-wrap }
+.wf-impact thead { background: var(--pale) }
+.wf-impact small { display: block; color: var(--muted) }
+.wf-impact .wf-changed { background: var(--tint) }
+.wf-impact .wf-changed small { font-weight: 600; color: var(--blue) }
+dialog:has(.wf-impact) { width: 720px }
+
+.sop-home { grid-column: 1 / -1 }
+dialog:has(.sop) { width: min(1060px, 94vw) }
+.sop-bar { position: sticky; top: -25px; z-index: 2; background: white; padding: 12px 0; border-bottom: 1px solid var(--line) }
+.sop-panes { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; margin-top: 16px }
+.sop-builder, .sop-step, .sop aside { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start }
+.sop aside, .sop-step { align-self: start; background: var(--pale); border-radius: 12px; padding: 18px }
+.sop aside { position: sticky; top: 56px; max-height: calc(100vh - 210px); overflow: auto }
+.sop .field { margin: 0; min-width: 0 }
+.sop :is(input, select, textarea) { width: 100%; min-width: 0; scroll-margin-top: 120px }
+.sop-grid { display: grid; gap: 8px; grid-template-columns: repeat(2,minmax(0,1fr)); border-bottom: 1px solid var(--line); padding-bottom: 10px }
+.sop-links { display: flex; flex-wrap: wrap; gap: 8px }
+.sop-quote { white-space: pre-wrap; max-height: 120px; overflow: auto }
+.sop [role=alert] { color: var(--danger) }
+.sop section p { margin-block: 8px }
+.sop-comparison { overflow-wrap: anywhere }
+.sop-comparison summary { cursor: pointer; color: var(--blue); padding-block: 8px }
+.sop-change, .sop-comparison [role=status] > div { border-top: 1px solid var(--line); padding-block: 8px }
+.sop-change .sop-quote { position: relative; padding: 6px; background: white; font-size: 14px }
+.sop-change .sop-quote + .sop-quote { background: var(--tint) }
+.sop-coverage { overflow-wrap: anywhere }
+.sop-coverage summary { color: var(--blue); cursor: pointer; padding-block: 6px }
+.sop-coverage .text-btn { max-width: 100%; white-space: normal; text-align: left; overflow-wrap: anywhere }
+.sop-coverage > .text-btn, .sop-coverage details > .text-btn { display: block }
+.sop-impact { margin-top: 12px; padding: 12px 16px; background: var(--pale); border-radius: 12px; overflow-wrap: anywhere }
+.sop .sop-impact input { width: 8em }
+.sop-impact [role=status] { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 10px }
+.sop-path, .sop-expect { overflow-wrap: anywhere; line-height: 1.55 }
+.sop-path:has(button) { border-left: 3px solid var(--danger); padding-left: 10px; margin-block: 6px }
+.sop-expect { display: grid; gap: 8px; padding: 12px; background: white; border-radius: 8px }
+.sop-expect button { height: auto; white-space: normal; overflow-wrap: anywhere }
+.sop-guided { display: grid; gap: 10px; padding: 12px; border-radius: 8px; background: white; overflow-wrap: anywhere; line-height: 1.55 }
+.sop-guided summary { cursor: pointer; color: var(--blue) }
+.sop-guided details { max-height: 180px; overflow: auto }
+.sop-guided h4, .sop-guided ul { margin: 0 }
+.sop-guided h4 { scroll-margin-top: 120px }
+.sop-guided button { white-space: normal; height: auto }

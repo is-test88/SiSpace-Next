@@ -1,0 +1,37 @@
+[Unit]
+Description=SiSpace Next enterprise server
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=exec
+User=sispace
+Group=sispace
+WorkingDirectory=/opt/sispace-next/current
+Environment=PATH=/opt/node-v24.24.0-linux-x64/bin:/usr/bin:/bin
+Environment=NODE_ENV=production
+LoadCredential=enterprise.json:/etc/sispace-next/enterprise.json
+UMask=0077
+ExecStartPre=/usr/bin/env node deployment/enterprise.ts check
+ExecStart=/usr/bin/env node deployment/enterprise.ts start
+Restart=on-failure
+RestartSec=10s
+TimeoutStopSec=180s
+KillMode=mixed
+LimitCORE=0
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

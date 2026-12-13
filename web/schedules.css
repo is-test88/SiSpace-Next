@@ -1,0 +1,83 @@
+.schedule-list { overflow-wrap: anywhere; font-variant-numeric: tabular-nums }
+.schedule-list .section-head { margin-bottom: 10px }
+.schedule-list > .muted, .schedule-create .muted { font-size: 13px; line-height: 1.8 }
+.schedule-controls, .schedule-head, .schedule-run { display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
+.schedule-head .mode { flex: none; font-size: 12px }
+.schedule-head h2 { margin: 0; font-size: 17px; font-weight: 600 }
+.schedule-card { background: white; margin: 18px 0; border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px }
+.schedule-card > .muted, .schedule-run { color: var(--muted); margin-top: 8px; font-size: 13px }
+.schedule-card .schedule-controls { margin-top: 14px; gap: 8px }
+.schedule-card .schedule-controls button { min-height: 34px; padding: 5px 13px; font-size: 13px }
+.schedule-rule { display: grid; grid-template-columns: 1fr minmax(120px,1fr); gap: 12px }
+.schedule-prompt { white-space: pre-wrap; max-height: 8em; overflow-y: auto; line-height: 1.7; margin: 14px 0; color: var(--text) }
+.schedule-next { color: var(--blue); font-size: 13px }
+.schedule-records { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line) }
+.schedule-records summary { font-size: 13px; color: var(--text) }
+.schedule-run { padding: 3px 0 }
+.schedule-run .text-btn { color: var(--blue) }
+.schedule-run p { flex-basis: 100% }
+.schedule-notice { margin-top: 16px; padding: 12px 16px; color: #146c53; background: #edf9f5; border-radius: 10px }
+dialog:has(.schedule-create) { width: 692px }
+.schedule-calendar { min-width: 0; margin: 18px 0 12px; padding: 14px; border: 1px solid var(--line); border-radius: 12px }
+.schedule-calendar legend { padding: 0 6px; font-weight: 600 }
+.schedule-calendar .field { margin-top: 10px; font-size: 13px }
+.schedule-calendar-sources { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+.schedule-calendar-sources .field, .schedule-calendar-sources input { min-width: 0 }
+.schedule-calendar-sources input[type=file] { font-size: 13px; padding: 6px 8px }
+.schedule-calendar-sources input::file-selector-button {
+  margin-right: 8px; padding: 4px 8px; border: 0; border-radius: 6px; background: var(--pale); color: var(--blue); cursor: pointer
+}
+.schedule-draft-boundary { margin: 0; color: var(--ink); font-size: 13px }
+.schedule-file-status, .schedule-baseline { margin: 8px 0; color: var(--muted); font-size: 13px; line-height: 1.55 }
+.schedule-calendar-editor { margin-top: 12px; padding-top: 9px; border-top: 1px solid var(--line) }
+.schedule-calendar-editor summary, .schedule-date-difference summary { cursor: pointer; font-size: 13px; color: var(--blue) }
+.schedule-impact { margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; padding: 12px }
+.schedule-impact h3 { margin: 0; font-size: 16px }
+.schedule-impact-summary { margin: 5px 0 0; font-size: 14px; font-weight: 600 }
+.schedule-impact table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; font-size: 13px }
+.schedule-impact th, .schedule-impact td { padding: 7px 8px; vertical-align: top; border-bottom: 1px solid var(--line) }
+.schedule-impact th:first-child { width: 26% }
+.schedule-impact thead th { background: var(--pale) }
+.schedule-impact th small { display: block; margin-top: 3px; color: var(--muted); font-weight: normal; font-size: 12px }
+.schedule-impact tbody th { color: var(--muted); font-weight: normal }
+.schedule-impact tbody tr.schedule-impact-change { background: #eef6ff }
+.schedule-impact tbody tr.schedule-impact-change th { color: var(--blue); font-weight: 600 }
+.schedule-impact-limit { color: var(--muted) }
+.schedule-date-difference { margin-top: 10px; line-height: 1.6 }
+.schedule-date-difference p { margin: 5px 0; font-size: 13px }
+.schedule-preview { list-style: none; margin: 8px 0; padding: 10px 14px; border-radius: 10px; background: var(--pale); font-size: 13px; line-height: 1.8; font-variant-numeric: tabular-nums }
+.schedule-preview span { color: var(--blue); margin-left: 8px }
+.schedule-confirm { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.7 }
+.schedule-confirm input { margin-top: 4px; flex: none; accent-color: var(--blue) }
+.schedule-records > p { font-size: 13px; line-height: 1.7; margin-top: 6px; color: var(--muted) }
+.schedule-attention { margin: 22px 0; border: 1px solid var(--line); border-radius: 16px; padding: 16px; background: var(--pale) }
+.schedule-attention > h2 { margin: 0 0 5px; font-size: 17px }
+.schedule-attention-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px }
+.schedule-attention-group { min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: white }
+.schedule-attention-group h3 { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin: 0 0 6px; font-size: 14px }
+.schedule-attention p, .schedule-attention li { margin: 5px 0; font-size: 13px; line-height: 1.65 }
+.schedule-attention ul { list-style: none; padding: 0; margin: 0; max-height: 23rem; overflow: auto }
+.schedule-attention li { padding: 9px 0; border-top: 1px solid var(--line) }
+.schedule-attention time { display: block; color: var(--muted) }
+.schedule-attention-actions { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 6px }
+.schedule-attention .text-btn { color: var(--blue) }
+.schedule-pending { padding: 14px; border: 1px solid var(--line); border-radius: 12px }
+.schedule-pending .schedule-controls { margin-top: 12px }
+.schedule-pending ul { max-height: 22vh; overflow: auto; padding-left: 20px; line-height: 1.8; margin-bottom: 0 }
+.schedule-cron { margin: 12px 0; padding: 12px 14px; background: var(--pale); border-radius: 10px; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere }
+.schedule-cron p { margin: 4px 0 0; font-size: 13px }
+.schedule-rule input[type=text] { font-family: ui-monospace, monospace }
+.schedule-attention li, .schedule-run { overflow-wrap: anywhere }
+.schedule-diagnosis { padding: 8px 0; border-top: 1px solid var(--line) }
+.schedule-attention summary { cursor: pointer; color: var(--blue); padding: 6px 0 }
+.schedule-run:focus { outline: 2px solid var(--blue); outline-offset: 2px; background: var(--pale) }
+
+.schedule-lookup { margin-top: 18px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px }
+.schedule-lookup label { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600 }
+.schedule-lookup input { width: 340px; padding: 9px 12px; border-radius: 9px; border: 1px solid var(--line); font-weight: 400 }
+.schedule-lookup ul { flex-basis: 100%; max-height: 16rem; overflow: auto; list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 12px }
+.schedule-lookup li + li { border-top: 1px solid var(--line) }
+.schedule-lookup button { display: grid; grid-template-columns: 2fr 3fr; gap: 5px 16px; width: 100%; padding: 12px 16px; background: white; text-align: left; font-size: 13px; overflow-wrap: anywhere }
+.schedule-lookup button span:last-child { color: var(--blue) }
+.schedule-lookup button:hover, .schedule-lookup button:focus { background: var(--pale) }
+.schedule-lookup button:focus { outline: 2px solid var(--blue); outline-offset: -3px }

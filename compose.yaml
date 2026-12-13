@@ -1,0 +1,94 @@
+name: sispace-next
+x-common: &common
+  image: sispace-next:${SISPACE_TAG:-local}
+  platform: linux/amd64
+  user: "1000:1000"
+  init: true
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs:
+    - /tmp:rw,nosuid,nodev,noexec,size=128m,mode=1777
+  pids_limit: 256
+  stop_grace_period: 3m
+services:
+  app:
+    <<: *common
+    build:
+      context: .
+      args:
+        SOURCE_COMMIT: ${SOURCE_COMMIT:-unknown}
+    pull_policy: never
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${SISPACE_PORT:-4317}:4317"
+    volumes:
+      - type: bind
+        source: ${SISPACE_HOME:-/srv/sispace-next}/config
+        target: /run/sispace
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "node", "deployment/health.ts"]
+      interval: 15s
+      timeout: 10s
+      retries: 4
+      start_period: 20s
+  setup:
+    <<: *common
+    profiles: ["ops"]
+    pull_policy: never
+    network_mode: none
+    command: ["node", "deployment/configure.ts"]
+    volumes:
+      - type: bind
+        source: ${SISPACE_HOME:-/srv/sispace-next}/config
+        target: /run/sispace
+        bind:
+          create_host_path: false
+  lan:
+    <<: *common
+    profiles: ["lan"]
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      SISPACE_CONTAINER: lan
+      SISPACE_LAN_ORIGIN: "http://${SISPACE_LAN_HOST:-127.0.0.1}:${SISPACE_LAN_PORT:-58828}"
+      SISPACE_DATABASE_URL_FILE: /run/sispace-lan/database.url
+    command: ["node", "server.ts", "--team"]
+    # Keep the default binding on loopback. The app refuses to start without a private IPv4.
+    ports:
+      - "${SISPACE_LAN_HOST:-127.0.0.1}:${SISPACE_LAN_PORT:-58828}:4317"
+    volumes:
+      - type: bind
+        source: ${SISPACE_LAN_HOME:-/srv/sispace-next-lan}/config
+        target: /run/sispace-lan
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "node", "deployment/health.ts", "--lan"]
+      interval: 15s
+      timeout: 10s
+      retries: 4
+      start_period: 20s
+  demo:
+    <<: *common
+    image: sispace-next-demo:${SISPACE_TAG:-local}
+    build:
+      context: .
+      target: demo
+      args:
+        SOURCE_COMMIT: ${SOURCE_COMMIT:-unknown}
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=384m,mode=1777
+    profiles: ["demo"]
+    pull_policy: never
+    environment:
+      SISPACE_CONTAINER: demo
+    command: ["node", "server.ts", "--demo"]
+    ports:
+      - "127.0.0.1:4317:4317"
+    logging:
+      driver: none

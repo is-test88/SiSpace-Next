@@ -1,0 +1,15 @@
+.data/
+node_modules/
+dist/
+coverage/
+*.log
+# 防止旧数据和 PostgreSQL 归档被加入提交
+*.sqlite*
+*.dump
+*.backup
+*.db*
+.env*
+.DS_Store
+*.key
+*.pem
+models.json

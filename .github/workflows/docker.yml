@@ -1,0 +1,22 @@
+name: Docker Compose verification
+on:
+  push:
+    branches: [main, 'feat/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out the submitted tree
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and verify the read-only application image
+        run: sh deployment/docker-check.sh
+      - name: Verify laptop (1280x720) and desktop (1600x900) workflows in Chrome
+        run: node tests/browser-smoke.mjs
+      - name: Exercise fresh PostgreSQL, restart and disaster recovery
+        run: bash deployment/compose-check.sh

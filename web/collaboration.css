@@ -1,0 +1,31 @@
+.colab { overflow-wrap: anywhere }
+.colab :is(.section-head,.search,.colab-tabs) { margin-bottom: 18px }
+.colab-tabs, .colab-row, .colab-members, .colab-member { display: flex; flex-wrap: wrap; align-items: center; gap: 10px }
+.colab .colab-review-head { justify-content: space-between; border-top: 0; padding-top: 0 }
+.colab .colab-review-head button[aria-disabled="true"] { opacity: .65; cursor: wait }
+.colab-tabs button, .colab-members button {
+  padding: 7px 12px; color: var(--text); font-weight: 500; border: 1px solid var(--line); background: white
+}
+.colab button[aria-pressed="true"] { color: var(--blue); border-color: #b4cbff; background: var(--tint) }
+.colab .search { max-width: 480px; background: white }
+.colab .profile-head { margin-bottom: 10px }
+.colab .profile-foot { flex-wrap: wrap }
+.colab .colab-copy { white-space: pre-wrap; line-height: 1.8; margin: 12px 0 20px }
+.colab-notice { padding: 10px 14px; margin-bottom: 16px; color: var(--blue); background: var(--tint); border-radius: 10px }
+.colab section.profile { max-width: 820px; margin-bottom: 16px; gap: 10px }
+.colab-row, .colab-answer { border-top: 1px solid var(--line); padding-top: 14px }
+.colab .field { margin: 8px 0 14px }
+.colab .colab-row span, .colab .colab-member .field { flex: 1; min-width: min(145px,100%) }
+.colab .colab-member .text-btn { margin-top: 15px }
+.colab .colab-members { margin: 8px 0 18px }
+.colab .colab-answer summary { gap: 8px; font-weight: 500; cursor: pointer }
+.colab .colab-answer dl { margin: 12px 0 0 }
+.colab .colab-answer dt { font-weight: 600 }
+.colab .colab-answer dd { margin: 4px 0 12px }
+.colab .colab-answer ul { padding-inline-start: 20px }
+.colab-confirm { display: flex; align-items: center; gap: 8px; margin: 12px 0 16px; cursor: pointer }
+.colab-confirm input { width: 16px; height: 16px; accent-color: var(--blue) }
+.colab-progress p { margin: 4px 0 0; line-height: 1.6 }
+.colab .saved-teams { min-width: 0; padding: 0; margin: 0; border: 0 }
+.colab .saved-teams button { max-width: 100%; white-space: normal; overflow-wrap: anywhere }
+.colab .saved-teams .colab-member input { width: 100%; min-width: 0 }

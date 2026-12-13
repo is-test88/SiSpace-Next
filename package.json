@@ -1,0 +1,63 @@
+{
+  "name": "sispace-next",
+  "version": "0.1.0-dev",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": "^24.22.3"
+  },
+  "scripts": {
+    "release:prepare": "node deployment/prepare.ts",
+    "build": "vite build",
+    "prestart": "npm run build",
+    "preteam": "npm run build",
+    "preteam:demo": "npm run build",
+    "enterprise": "node server.ts --enterprise",
+    "pretest": "npm run build",
+    "precheck:postgres": "npm run build",
+    "pretest:postgres": "npm run build",
+    "start": "node server.ts",
+    "team": "node server.ts --team",
+    "team:demo": "node server.ts --demo",
+    "accounts": "node identity/admin.ts",
+    "db:setup": "node postgres/migrate.ts",
+    "check:postgres": "node scripts/check-postgres.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/check-postgres.ts",
+    "test:postgres": "node scripts/check-postgres.ts tests/postgres.test.ts tests/team.test.ts",
+    "check": "npm run check:source && npm --prefix runtime/official run verify && npm run typecheck && npm test",
+    "model:probe": "node scripts/model-probe.ts",
+    "dsh:updates": "node scripts/dsh-versions.ts",
+    "dsh:install": "npm ci --ignore-scripts --prefix runtime/official",
+    "precheck:dsh": "npm run build",
+    "check:dsh": "npm --prefix runtime/official run verify -- --installed && tsc --allowJs --checkJs --noEmit --skipLibCheck --strict --module nodenext --target es2024 runtime/official/*.mjs gateway/child.mjs && SISPACE_DSH_TEST=1 node scripts/check-postgres.ts tests/runtime.test.ts tests/dsh*.test.ts tests/chat-api.test.ts tests/gateway.test.ts tests/catalog.test.ts tests/model-management.test.ts tests/stream.test.ts",
+    "check:integration": "npm run check:source && npm run typecheck && npm --prefix runtime/official run verify -- --installed && tsc --allowJs --checkJs --noEmit --skipLibCheck --strict --module nodenext --target es2024 runtime/official/*.mjs gateway/child.mjs && SISPACE_DSH_TEST=1 npm run check:postgres",
+    "check:source": "node scripts/source-release.mjs && node scripts/dependency-audit.mjs --summary",
+    "export:source": "node scripts/dependency-audit.mjs --summary >&2 && node scripts/source-release.mjs",
+    "check:installed": "node scripts/check-postgres.ts --installed",
+    "demo:installed": "node server.ts --demo",
+    "team:installed": "node server.ts --team"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/jsdom": "30.0.0",
+    "@types/node": "24.10.1",
+    "@types/pg": "8.15.6",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "jsdom": "31.2.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vite": "8.4.2"
+  },
+  "dependencies": {
+    "openid-client": "6.9.1",
+    "pg": "8.16.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "saxes": "6.0.0"
+  }
+}

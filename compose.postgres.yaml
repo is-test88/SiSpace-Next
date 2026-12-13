@@ -1,0 +1,137 @@
+# Optional, only with compose.yaml. Single-host PostgreSQL 17 over a Unix socket.
+x-pg-job: &pg-job
+  image: sispace-next:${SISPACE_TAG:-local}
+  platform: linux/amd64
+  pull_policy: never
+  profiles: [ops]
+  user: "1000:1000"
+  working_dir: /app
+  network_mode: none
+  read_only: true
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  restart: "no"
+
+x-pg-ready: &pg-ready
+  postgres:
+    condition: service_healthy
+
+x-pg-client: &pg-client
+  type: volume
+  source: pg-socket
+  target: /var/run/postgresql
+  read_only: true
+  volume:
+    nocopy: true
+
+x-app-key: &app-key
+  type: bind
+  source: ${SISPACE_HOME:-/srv/sispace-next}/postgres/app.key
+  target: /run/pg-keys/app.key
+  read_only: true
+  bind:
+    create_host_path: false
+
+services:
+  app:
+    depends_on: *pg-ready
+    volumes:
+      - *pg-client
+
+  lan:
+    depends_on: *pg-ready
+    volumes:
+      - *pg-client
+
+  postgres:
+    image: ${SISPACE_POSTGRES_IMAGE:-postgres:17.12-bookworm}
+    platform: linux/amd64
+    network_mode: none
+    restart: unless-stopped
+    stop_grace_period: 90s
+    environment:
+      POSTGRES_DB: sispace
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD_FILE: /run/pg-start/admin.key
+      POSTGRES_INITDB_ARGS: "--auth-local=scram-sha-256 --auth-host=scram-sha-256"
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+      - pg-socket:/var/run/postgresql
+      - type: bind
+        source: ${SISPACE_HOME:-/srv/sispace-next}/postgres/admin.key
+        target: /run/bootstrap.key
+        read_only: true
+        bind:
+          create_host_path: false
+    tmpfs:
+      - /run/pg-start:mode=0711,nosuid,nodev,noexec
+    # The official entrypoint prepares PGDATA and changes uid. The source key stays uid 1000.
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        install -o postgres -g postgres -m 0400 /run/bootstrap.key /run/pg-start/admin.key
+        printf '%s\n' 'local all postgres scram-sha-256' 'local sispace sispace_owner,sispace_app scram-sha-256' > /run/pg-start/hba.conf
+        chmod 0444 /run/pg-start/hba.conf
+        exec docker-entrypoint.sh postgres -c listen_addresses= -c unix_socket_directories=/var/run/postgresql -c unix_socket_permissions=0777 -c password_encryption=scram-sha-256 -c hba_file=/run/pg-start/hba.conf
+    healthcheck:
+      # During first boot the entrypoint also starts a temporary server. Wait for the final PID 1.
+      test:
+        - CMD-SHELL
+        - >-
+          test "$$(cat /proc/1/comm)" = postgres &&
+          PGPASSWORD="$$(cat /run/pg-start/admin.key)" psql -X -w -h /var/run/postgresql -U postgres -d sispace -Atqc
+          "SELECT 1 WHERE current_setting('server_version_num')::int BETWEEN 170000 AND 179999 AND current_setting('listen_addresses')='' AND NOT EXISTS (SELECT FROM pg_hba_file_rules WHERE error IS NOT NULL OR auth_method IS DISTINCT FROM 'scram-sha-256')" | grep -qx 1
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  pg-keys:
+    <<: *pg-job
+    command: ["node", "deployment/pg-container.ts", "keys"]
+    volumes:
+      - type: bind
+        source: ${SISPACE_HOME:-/srv/sispace-next}/postgres
+        target: /run/pg-keys
+        bind:
+          create_host_path: false
+
+  pg-init:
+    <<: *pg-job
+    command: ["node", "deployment/pg-container.ts", "init"]
+    depends_on: *pg-ready
+    volumes:
+      - *pg-client
+      - type: bind
+        source: ${SISPACE_HOME:-/srv/sispace-next}/postgres
+        target: /run/pg-keys
+        read_only: true
+        bind:
+          create_host_path: false
+
+  pg-upgrade:
+    <<: *pg-job
+    command: ["node", "deployment/pg-container.ts", "upgrade"]
+    depends_on: *pg-ready
+    volumes:
+      - *pg-client
+      - *app-key
+      - type: bind
+        source: ${SISPACE_HOME:-/srv/sispace-next}/postgres/owner.key
+        target: /run/pg-keys/owner.key
+        read_only: true
+        bind:
+          create_host_path: false
+
+  pg-check:
+    <<: *pg-job
+    command: ["node", "deployment/pg-container.ts", "check"]
+    depends_on: *pg-ready
+    volumes:
+      - *pg-client
+      - *app-key
+
+volumes:
+  pg-data:
+  pg-socket:

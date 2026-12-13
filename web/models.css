@@ -1,0 +1,35 @@
+.model-panel { color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere }
+.model-panel .section-head { margin-bottom: 10px }
+.model-panel .section-head .secondary { font-size: 13px }
+.model-notice { display: flex; align-items: center; gap: 8px; color: #166f56; background: #edf9f5; border-radius: 10px; padding: 10px 14px; margin: 8px 0 16px }
+.model-summary { margin: 18px 0 26px; padding: 20px 22px 16px; background: linear-gradient(112deg, #f2f7ff, white); border: 1px solid #dfe8fb; border-radius: 16px }
+.model-summary h2 { margin: 0; font-size: 18px }
+.model-scope { margin: 4px 0 14px; color: var(--muted); font-size: 13px }
+.model-identity, .model-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
+.model-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 242px); align-items: center; gap: 6px 12px; margin: 0 0 14px }
+.model-filters h2, .model-filters p { margin: 0 }
+.model-filters p { grid-column: 1 / -1; grid-row: 2 }
+.model-filters .search { grid-column: 2; grid-row: 1 }
+.model-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; background: #fff; margin: 0 0 12px; padding: 18px 22px; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 3px 8px #14356b04 }
+.model-identity { gap: 8px }
+.model-identity h3 { margin: 0 3px 0 0; font-weight: 600; font-size: 16px }
+.model-row .mode, .model-default { font-size: 12px; padding: 2px 8px; border-radius: 7px }
+.model-default { color: var(--blue); background: var(--tint) }
+.model-row > :is(.model-coverage, .model-coverage-warning) { grid-area: 2 / 1 / auto / -1; padding-top: 12px; border-top: 1px solid var(--line) }
+.model-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 }
+.model-metrics dt { font-size: 13px; color: var(--text) }
+.model-metrics dd { margin: 2px 0 0; font-size: 17px; font-weight: 650 }
+.model-summary .model-metrics dd { font-size: 23px }
+.model-panel .model-metrics .model-metric-detail { color: var(--muted); font-size: 12px; font-weight: 500 }
+.model-gaps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; margin: 10px 0 0; padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 13px }
+.model-gaps div { display: flex; align-items: baseline; gap: 4px 10px; flex-wrap: wrap }
+.model-gaps dt { color: var(--text) }
+.model-gaps dd { margin: 0; font-weight: 600 }
+.model-usage-details { margin: 7px 0 0; font-size: 12px; color: var(--muted) }
+.model-usage-details summary { width: fit-content; min-height: 24px; gap: 4px; line-height: 24px; color: var(--blue) }
+.model-usage-details p { margin: 3px 0 }
+.model-coverage-warning { margin: 0; font-size: 14px; font-weight: 500 }
+.model-actions { justify-content: flex-end; gap: 6px }
+.model-actions .text-btn:not(.remove), .model-actions .secondary { color: var(--blue); font-size: 13px }
+.model-actions .secondary { min-height: 32px; padding: 5px 14px }
+.model-note { margin: 8px 0 0; font-size: 13px; color: var(--text) }
