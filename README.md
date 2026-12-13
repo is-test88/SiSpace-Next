@@ -2,24 +2,62 @@
 <h1 align="center">SiSpace Next · 硅基空间</h1>
 
 <p align="center">
-  自托管的数字员工工作台。提问后可以展开原文，核对依据，再把草稿交给同事复核。<br>
-  A self-hosted workspace for AI assistants. Check the source behind an answer and review drafts with your team.
+  <strong>企业级数字员工平台</strong><br>
+  统一创建、管理和运营数字员工，让 AI Agent 在企业内部承接具体工作。<br><br>
+  <strong>An open-source enterprise platform for digital employees</strong><br>
+  Give AI agents defined roles, company knowledge, procedures and permissions to take on real work.
 </p>
 
 <p align="center">
-  <strong><a href="#quick-start">快速体验 · Quick start</a></strong> ·
   <a href="#中文介绍">中文介绍</a> · <a href="#english">English</a> ·
   <a href="#screenshots">产品截图 · Screenshots</a> ·
+  <strong><a href="#quick-start">快速体验 · Quick start</a></strong> ·
   <a href="deployment/docker.md">部署 · Deployment</a> · <a href="LICENSE">MIT</a>
 </p>
 
-[![ER 顾问的答复和展开的知识原文 · An answer with its source passage expanded](https://raw.githubusercontent.com/is-test88/SiSpace-Next/187297abfab21bfbb6f21f17323c68eeae9b261a/sources.png)](https://raw.githubusercontent.com/is-test88/SiSpace-Next/187297abfab21bfbb6f21f17323c68eeae9b261a/sources.png)
+## 中文介绍
+
+**硅基空间（SiSpace Next）是一个开源、可私有化部署的企业级数字员工平台。** 它为企业提供统一的数字员工创建与管理入口，将岗位职责、企业知识库、标准作业程序（SOP）、技能工具和权限管理结合起来，让 AI Agent 能够遵循企业的业务规则，在明确的授权范围内承接具体工作。
+
+业务部门最了解一项工作该怎么做。通过硅基空间，他们可以把制度、经验和操作规范沉淀为可复用的岗位能力。企业管理员统一管理身份、权限和模型资源。随着业务变化，团队可以持续更新知识、调整流程、验证结果，让数字员工的工作方式与企业保持同步。
+
+- **创建数字员工，明确岗位职责。** 业务负责人为不同岗位设定角色、职责和工作要求，选择获准使用的模型，按需向同事开放咨询，或组织多位数字员工分工协作。
+- **管理知识库，让工作有据可查。** 将企业制度、业务手册和岗位经验整理为可维护的知识，标明适用范围，核对后发布。制度换版或撤回时，依赖旧资料的回答也会受到相应限制。
+- **管理 SOP，把经验变成可复用的流程。** 将判断条件、处理步骤和人工复核要求写入 SOP。维护人可以用不同案例试走分支，找出缺失的条件和不符合预期的处理路径。
+- **配置业务技能，产出可复核的结果。** 通过技能工具完成材料预检、数据比对和文稿起草。经办人可以核对原始输入、查看差异、修订后再提交复核。
+- **统一管理权限与运行。** 企业按组织和角色划分咨询、维护、复核与模型管理权限，管理模型用量和费用。成员可安排定时咨询，按执行编号核对结果。
+
+**以合同续签为例。** HR 可以为员工关系顾问维护续签制度，让经办人查到适用条款。流程负责人配置提前预检天数和复核清单。经办人使用续签预检技能核对到期日期和待补材料，再交由指定同事复核。制度提供依据，SOP 规定步骤，技能完成具体核对，最终决定由有权限的人作出。
+
+> **开源预览版范围**　现有六类内置流程技能，支持内部复核。分支 SOP 可编辑、保存和试走。通用技能按员工挂载仍在[设计阶段](runtime/README.md#s1a-员工只读技能设计)。内部复核通过不会自动签约或改写外部业务系统。
+
+## English
+
+**SiSpace Next is an open-source, self-hosted platform for creating and managing digital employees across an enterprise.** It brings the knowledge, procedures and tools of a job into one place so teams can give AI agents specific responsibilities and decide where human judgment is required.
+
+Business owners define each digital employee’s role, publish approved knowledge and test standard operating procedures (SOPs) against sample cases. Employees can consult a specialist, bring several digital employees together on a task or schedule recurring consultations. Administrators control access by organization and role, manage available models and monitor usage and costs.
+
+Consider a contract renewal. An HR specialist can check the applicable policy with a digital employee, use a built-in skill to compare the expiry date against the renewal window and send a checklist to a designated reviewer. The reviewer can return the draft for corrections and compare revisions before approving it.
+
+The preview includes six built-in workflow skills. Teams can save and simulate branching SOPs. Assigning arbitrary tools to individual agents is still in design. Internal approval does not sign a contract or update an external system.
+
+## Screenshots
+
+以下截图来自使用虚构数据的演示环境，点击可看原图。Select an image to view the full-size demo with synthetic data.
+
+[![管理工作台 · Create digital employees and manage access](https://raw.githubusercontent.com/is-test88/SiSpace-Next/44d17ff164fcfdf97a36355668c2b029133313fd/platform.png)](https://raw.githubusercontent.com/is-test88/SiSpace-Next/44d17ff164fcfdf97a36355668c2b029133313fd/platform.png)
+
+| 知识库与版本 · Knowledge base | 流程技能与复核权限 · Skills and reviewer access |
+| --- | --- |
+| [![资料版本与发布状态 · Document versions](https://raw.githubusercontent.com/is-test88/SiSpace-Next/44d17ff164fcfdf97a36355668c2b029133313fd/knowledge.png)](https://raw.githubusercontent.com/is-test88/SiSpace-Next/44d17ff164fcfdf97a36355668c2b029133313fd/knowledge.png) | [![选择技能并设置复核清单 · Configure a workflow skill](https://raw.githubusercontent.com/is-test88/SiSpace-Next/44d17ff164fcfdf97a36355668c2b029133313fd/sop.png)](https://raw.githubusercontent.com/is-test88/SiSpace-Next/44d17ff164fcfdf97a36355668c2b029133313fd/sop.png) |
+| **分支 SOP 与用例 · SOP editor** | **对话与依据 · Source-backed answers** |
+| [![合同续签预检分支与试走 · Simulate a renewal procedure](https://raw.githubusercontent.com/is-test88/SiSpace-Next/44d17ff164fcfdf97a36355668c2b029133313fd/branch.png)](https://raw.githubusercontent.com/is-test88/SiSpace-Next/44d17ff164fcfdf97a36355668c2b029133313fd/branch.png) | [![核对答复引用的原文 · Inspect a source passage](https://raw.githubusercontent.com/is-test88/SiSpace-Next/44d17ff164fcfdf97a36355668c2b029133313fd/sources.png)](https://raw.githubusercontent.com/is-test88/SiSpace-Next/44d17ff164fcfdf97a36355668c2b029133313fd/sources.png) |
 
 ## Quick start
 
-**本机快速体验**　免登录，无需模型密钥。演示使用虚构资料，直接展示匹配的原文摘录。界面为中文，建议使用 1280×720 或更大的桌面浏览器窗口。
+**本机快速体验**　内置临时团队，无需注册或模型密钥。演示使用虚构资料，直接展示匹配的原文摘录。界面为中文，建议使用 1280×720 或更大的桌面浏览器窗口。
 
-**Local demo**　No account or API key required. The Chinese desktop UI shows excerpts from sample documents without calling a model. A temporary database starts automatically.
+**Local demo**　Temporary team accounts are included. No API key required. The Chinese desktop UI shows excerpts from sample documents without calling a model. A temporary database starts automatically.
 
 **环境 / Requirements**　macOS or Linux (non-root) · Git · Node.js 24.24.0 · npm · OpenSSL · PostgreSQL 17 (`initdb`, `pg_ctl`, `postgres`). 如果命令不在 `PATH`，将 `SISPACE_PG_BIN` 指向这些工具所在目录。If needed, set `SISPACE_PG_BIN` to the directory containing those tools.
 
@@ -29,48 +67,24 @@ cd SiSpace-Next
 npm run check:source
 npm ci --ignore-scripts
 npm run build
-node server.ts
+node server.ts --demo
 ```
 
-**[启动后打开本机工作台 · Open the running demo](http://127.0.0.1:4317)**
+**[启动后打开团队工作台 · Open the local team demo](http://127.0.0.1:4317)**
 
-| 第一次提问 | Try the example above |
+终端会显示四个临时账号的随机密码。使用组织 `north`、账号 `owner` 和对应密码登录，进入 **管理工作台**。Use the temporary password printed for `north` / `owner` and open **管理工作台** (Management).
+
+| 体验路径 | What to try |
 | --- | --- |
-| 选择 **ER 顾问**，点击 **绩效沟通**。 | Select **ER 顾问** and click **绩效沟通** to fill in a question about a performance goal dispute. |
-| 点击 **发送**，展开 **参考来源**。 | Click **发送** (Send), then expand **参考来源** (Sources). |
-| 打开 **绩效目标有分歧时的沟通建议**，对照原文。 | Open the cited document to compare the answer with the original passage. |
+| **我的数字员工 → 创建数字员工**，填写岗位名称和角色指令。 | Create a digital employee and define its responsibilities. |
+| **员工知识库**，查看 ER 顾问的资料和发布版本。 | Inspect the documents available to the employee relations specialist. |
+| **流程与办理 → 流程设置**，查看技能、复核清单和复核资格。 | Explore the built-in skills, checklists and reviewer permissions. |
+| 点击 **示例 · 合同续签预检**，选择用例并逐步试走。 | Open the contract renewal example and step through a test case. |
+| 在独立的浏览器配置文件中用 `north` / `lin` 登录，由负责人在 ER 顾问卡片上点 **授权咨询**，观察撤权前后的变化。 | Sign in as `north` / `lin` in a separate browser profile. Revoke access as the owner and check what changes for the user. |
 
 在终端按 **Ctrl+C** 正常退出并清除临时数据。Press **Ctrl+C** in the terminal to stop the demo and remove its temporary database.
 
-[创建自己的助手 · Add an assistant](#单用户五分钟体验) · [多人试用 · Team demo](#先体验一次多人协作) · [Docker 体验 · Try Docker](#从-github-拉取并用-docker-构建) · [已有部署升级前必读 · Upgrade notes](#已有部署请先看这里)
-
-## 中文介绍
-
-SiSpace Next 面向需要反复回答制度、流程和技术问题的团队。比如同事对绩效目标有异议，员工关系顾问可以查到沟通建议，提问人能展开原文，确认建议是否适用于当前情况。
-
-- **提问人**可以在私聊中追问，也可以让 2 至 4 位数字员工分别从不同角度答复。协作结果仅发起人可见。
-- **知识维护人**可以导入资料、标注适用范围、试查并发布。资料撤回后，依赖它的历史回答也会隐藏。
-- **经办人和复核人**可以对照原稿与修订稿、退回补充、下载通过复核的内部草稿。定时咨询只把结果送回本人私聊。
-
-## English
-
-SiSpace Next helps teams answer recurring questions about policies, procedures and IT support. Each assistant has its own knowledge base and access rules. In the example above, an employee relations assistant finds guidance on disputed performance goals. The reader can inspect the exact passage before acting on it.
-
-- **Ask privately.** Follow up in the same conversation or assign different parts of a question to two to four assistants. Only the requester sees the combined results.
-- **Maintain sources.** Import a document, define when it applies, test a query and publish a version. Withdrawing a source hides earlier answers that depend on it.
-- **Review work.** Compare revisions, return a draft for changes and download the approved internal copy. Scheduled consultations deliver results to your own private chat.
-
-This open-source preview uses PostgreSQL. For persistent accounts, start with the [team guide](docs/team.md). For enterprise use, see [Docker deployment](deployment/docker.md) and [backup and recovery](docs/recovery.md). The guides are in Chinese. Enterprise mode uses OIDC, the official DSH runtime and remote models over HTTPS.
-
-## Screenshots
-
-点击图片查看原图。All screenshots show the local demo with synthetic data.
-
-[![选择 ER 顾问和示例问题 · Choose an assistant and a sample question](https://raw.githubusercontent.com/is-test88/SiSpace-Next/187297abfab21bfbb6f21f17323c68eeae9b261a/welcome.png)](https://raw.githubusercontent.com/is-test88/SiSpace-Next/187297abfab21bfbb6f21f17323c68eeae9b261a/welcome.png)
-
-| 我的数字员工 · Manage assistants | 员工知识库 · Review document versions |
-| --- | --- |
-| [![管理两位数字员工 · Assistant cards](https://raw.githubusercontent.com/is-test88/SiSpace-Next/187297abfab21bfbb6f21f17323c68eeae9b261a/assistants.png)](https://raw.githubusercontent.com/is-test88/SiSpace-Next/187297abfab21bfbb6f21f17323c68eeae9b261a/assistants.png) | [![核对知识版本和发布状态 · Document versions and publication status](https://raw.githubusercontent.com/is-test88/SiSpace-Next/187297abfab21bfbb6f21f17323c68eeae9b261a/knowledge.png)](https://raw.githubusercontent.com/is-test88/SiSpace-Next/187297abfab21bfbb6f21f17323c68eeae9b261a/knowledge.png) |
+[多人权限演练 · Team access](#先体验一次多人协作) · [Docker 体验 · Try Docker](#从-github-拉取并用-docker-构建) · [已有部署升级前必读 · Upgrade notes](#已有部署请先看这里)
 
 ## 项目文档
 
@@ -188,6 +202,8 @@ npm run team:demo
 - 安装主依赖和本机 PostgreSQL 工具后，执行 `npm run dsh:install` 和 `npm run check:integration`。该测试启动专用临时数据库、独立企业进程、合成身份服务、真实 DSH SDK 和本机合成模型。无需提供外部账号或密钥。
 
 ### 单用户五分钟体验
+
+如只想体验个人对话和知识维护，请先停止团队演示，在已完成构建的项目目录运行 `node server.ts`，再打开[本机工作台](http://127.0.0.1:4317)，无需登录。
 
 1. 选择 **ER 顾问**，点“回复草稿”后按 Enter。展开参考来源，对照原文。可复制或下载为文本，系统不会发给主管。
 2. 切换到 **IT 服务助手**，询问“会议室投屏连接失败，怎么排查？”。通过左侧搜索找回前一条会话。
