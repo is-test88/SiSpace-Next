@@ -1,12 +1,80 @@
-# SiSpace Next · 硅基空间
+<p align="center"><img src="web/public/brand.svg" width="64" alt=""></p>
+<h1 align="center">SiSpace Next · 硅基空间</h1>
 
-**Open-source preview · MIT**
+<p align="center">
+  自托管的数字员工工作台。提问后可以展开原文，核对依据，再把草稿交给同事复核。<br>
+  A self-hosted workspace for AI assistants. Check the source behind an answer and review drafts with your team.
+</p>
 
-SiSpace Next is a self-hosted workspace for AI assistants. Ask questions with traceable sources, review drafts, and schedule recurring work. Try the local demo with synthetic data before connecting a model or an identity provider.
+<p align="center">
+  <strong><a href="#quick-start">快速体验 · Quick start</a></strong> ·
+  <a href="#中文介绍">中文介绍</a> · <a href="#english">English</a> ·
+  <a href="#screenshots">产品截图 · Screenshots</a> ·
+  <a href="deployment/docker.md">部署 · Deployment</a> · <a href="LICENSE">MIT</a>
+</p>
 
-企业数字员工工作台。使用者从私聊开始，可以带着资料追问、分派给多位数字员工、发起内部复核和设置定时咨询。维护者在管理工作台配置员工、知识、模型与授权。
+[![ER 顾问的答复和展开的知识原文 · An answer with its source passage expanded](https://raw.githubusercontent.com/is-test88/SiSpace-Next/187297abfab21bfbb6f21f17323c68eeae9b261a/sources.png)](https://raw.githubusercontent.com/is-test88/SiSpace-Next/187297abfab21bfbb6f21f17323c68eeae9b261a/sources.png)
 
-**只支持 PC 浏览器和 PostgreSQL。** 建议使用 1280×720 及以上窗口。部署首选 Linux 单机 Docker Compose。 自研代码采用 [MIT](LICENSE)。全新数据库与账号独立初始化。企业模式使用 PostgreSQL、OIDC 和官方 DSH，仅调用远程 HTTPS 模型 API。演示模式只展示合成资料摘录，不下载模型。真实登录、模型质量、企业渠道和线上容量仍需在目标环境验收。
+## Quick start
+
+**本机快速体验**　免登录，无需模型密钥。演示使用虚构资料，直接展示匹配的原文摘录。界面为中文，建议使用 1280×720 或更大的桌面浏览器窗口。
+
+**Local demo**　No account or API key required. The Chinese desktop UI shows excerpts from sample documents without calling a model. A temporary database starts automatically.
+
+**环境 / Requirements**　macOS or Linux (non-root) · Git · Node.js 24.24.0 · npm · OpenSSL · PostgreSQL 17 (`initdb`, `pg_ctl`, `postgres`). 如果命令不在 `PATH`，将 `SISPACE_PG_BIN` 指向这些工具所在目录。If needed, set `SISPACE_PG_BIN` to the directory containing those tools.
+
+```sh
+git clone --depth 1 https://github.com/is-test88/SiSpace-Next.git
+cd SiSpace-Next
+npm run check:source
+npm ci --ignore-scripts
+npm run build
+node server.ts
+```
+
+**[启动后打开本机工作台 · Open the running demo](http://127.0.0.1:4317)**
+
+| 第一次提问 | Try the example above |
+| --- | --- |
+| 选择 **ER 顾问**，点击 **绩效沟通**。 | Select **ER 顾问** and click **绩效沟通** to fill in a question about a performance goal dispute. |
+| 点击 **发送**，展开 **参考来源**。 | Click **发送** (Send), then expand **参考来源** (Sources). |
+| 打开 **绩效目标有分歧时的沟通建议**，对照原文。 | Open the cited document to compare the answer with the original passage. |
+
+在终端按 **Ctrl+C** 正常退出并清除临时数据。Press **Ctrl+C** in the terminal to stop the demo and remove its temporary database.
+
+[创建自己的助手 · Add an assistant](#单用户五分钟体验) · [多人试用 · Team demo](#先体验一次多人协作) · [Docker 体验 · Try Docker](#从-github-拉取并用-docker-构建) · [已有部署升级前必读 · Upgrade notes](#已有部署请先看这里)
+
+## 中文介绍
+
+SiSpace Next 面向需要反复回答制度、流程和技术问题的团队。比如同事对绩效目标有异议，员工关系顾问可以查到沟通建议，提问人能展开原文，确认建议是否适用于当前情况。
+
+- **提问人**可以在私聊中追问，也可以让 2 至 4 位数字员工分别从不同角度答复。协作结果仅发起人可见。
+- **知识维护人**可以导入资料、标注适用范围、试查并发布。资料撤回后，依赖它的历史回答也会隐藏。
+- **经办人和复核人**可以对照原稿与修订稿、退回补充、下载通过复核的内部草稿。定时咨询只把结果送回本人私聊。
+
+## English
+
+SiSpace Next helps teams answer recurring questions about policies, procedures and IT support. Each assistant has its own knowledge base and access rules. In the example above, an employee relations assistant finds guidance on disputed performance goals. The reader can inspect the exact passage before acting on it.
+
+- **Ask privately.** Follow up in the same conversation or assign different parts of a question to two to four assistants. Only the requester sees the combined results.
+- **Maintain sources.** Import a document, define when it applies, test a query and publish a version. Withdrawing a source hides earlier answers that depend on it.
+- **Review work.** Compare revisions, return a draft for changes and download the approved internal copy. Scheduled consultations deliver results to your own private chat.
+
+This open-source preview uses PostgreSQL. For persistent accounts, start with the [team guide](docs/team.md). For enterprise use, see [Docker deployment](deployment/docker.md) and [backup and recovery](docs/recovery.md). The guides are in Chinese. Enterprise mode uses OIDC, the official DSH runtime and remote models over HTTPS.
+
+## Screenshots
+
+点击图片查看原图。All screenshots show the local demo with synthetic data.
+
+[![选择 ER 顾问和示例问题 · Choose an assistant and a sample question](https://raw.githubusercontent.com/is-test88/SiSpace-Next/187297abfab21bfbb6f21f17323c68eeae9b261a/welcome.png)](https://raw.githubusercontent.com/is-test88/SiSpace-Next/187297abfab21bfbb6f21f17323c68eeae9b261a/welcome.png)
+
+| 我的数字员工 · Manage assistants | 员工知识库 · Review document versions |
+| --- | --- |
+| [![管理两位数字员工 · Assistant cards](https://raw.githubusercontent.com/is-test88/SiSpace-Next/187297abfab21bfbb6f21f17323c68eeae9b261a/assistants.png)](https://raw.githubusercontent.com/is-test88/SiSpace-Next/187297abfab21bfbb6f21f17323c68eeae9b261a/assistants.png) | [![核对知识版本和发布状态 · Document versions and publication status](https://raw.githubusercontent.com/is-test88/SiSpace-Next/187297abfab21bfbb6f21f17323c68eeae9b261a/knowledge.png)](https://raw.githubusercontent.com/is-test88/SiSpace-Next/187297abfab21bfbb6f21f17323c68eeae9b261a/knowledge.png) |
+
+## 项目文档
+
+部署首选 Linux 单机 Docker Compose。真实登录、模型质量、企业渠道和线上容量仍需在目标环境验收。
 
 [Docker 部署手册](deployment/docker.md) · [宿主机部署](deployment/README.md) · [备份与恢复](docs/recovery.md) · [技术方案](docs/architecture.md) · [参与贡献](docs/module-assignments.md) · [产品地图与角色走查](docs/product-map.md) · [全项目路线图](docs/roadmap.md) · [工程标准](docs/engineering.md) · [项目原则](AGENTS.md) · [功能边界与验收](docs/delivery.md) · [团队试用](docs/team.md) · [来源](docs/provenance.md) · [独立交付](docs/independence.md)
 
@@ -125,7 +193,7 @@ npm run team:demo
 2. 切换到 **IT 服务助手**，询问“会议室投屏连接失败，怎么排查？”。通过左侧搜索找回前一条会话。
 3. 打开 **管理工作台 → 我的数字员工 → 创建数字员工**，创建“会务助手”，角色指令填“根据会务资料回答参会问题”。
 4. 在新员工的 **知识库 → 添加知识** 中新增“会务签到”，正文填“签到地点为云杉厅”，保存草稿。点“核对与发布”，选普通资料，试查“会务签到在哪里？”，确认原文和范围后发布。点“发起对话”，问“会务签到在哪里？”，核对引用。图谱优先，普通原文可按关键词和业务近义词检索，角色说明只在受管推理模式参与回答。
-5. 返回管理台，撤回刚添加的资料。重新打开原会话，确认引用它的回答已隐藏。重启服务后再检查一次，已撤回资料不会被重新写入。
+5. 返回管理台，撤回刚添加的资料。重新打开原会话，确认引用它的回答已隐藏。单用户演示重启后会创建新的临时库，刚添加的资料不会保留。
 
 | 配置 | 默认值及用途 |
 | --- | --- |
